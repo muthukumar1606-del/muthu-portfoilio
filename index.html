@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes"
+    />
+    <title>MUTHU KUMAR R · portfolio + smart Q&A chatbot</title>
+    <!-- Font: Inter (modern) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", Roboto, Helvetica, sans-serif;
+        background: #eef2f6;
+        color: #162b3a;
+        line-height: 1.5;
+        scroll-behavior: smooth;
+      }
+
+      .container {
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 1rem 1.2rem 6rem;
+      }
+
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(2px);
+        border-radius: 1.5rem;
+        padding: 1.5rem 1.2rem;
+        box-shadow: 0 12px 28px -10px rgba(21, 50, 90, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 1.2rem;
+        padding-bottom: 0.4rem;
+        background: linear-gradient(135deg, #0b2b4e, #1d4e7a);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        border-bottom: 4px solid #1f5c9e;
+        display: inline-block;
+        border-image: linear-gradient(to right, #236ab0, #7ba9da) 1;
+        border-bottom-style: solid;
+      }
+
+      .skill-chip {
+        background: #e5effb;
+        color: #103a60;
+        padding: 0.4rem 1.2rem;
+        border-radius: 40px;
+        font-size: 0.85rem;
+        font-weight: 550;
+        display: inline-block;
+        border: 1px solid #b6d0e9;
+        margin: 0.2rem;
+      }
+
+      .tool-item {
+        background: #ffffffd9;
+        border-radius: 1.2rem;
+        padding: 0.9rem 0.2rem;
+        text-align: center;
+        font-weight: 550;
+        font-size: 0.95rem;
+        border: 1px solid rgba(180, 205, 240, 0.7);
+        color: #103f64;
+      }
+
+      .btn-primary,
+      .btn-outline {
+        padding: 0.6rem 1.8rem;
+        font-size: 0.95rem;
+      }
+
+      .hero-card {
+        background: linear-gradient(125deg, #ffffff, #f1f7fe);
+        border-radius: 2rem;
+        padding: 1.5rem 1.2rem;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow: 0 16px 28px -14px #1a3550;
+        margin-bottom: 1.5rem;
+      }
+
+      .hero-flex {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .profile-pic {
+        background: linear-gradient(135deg, #244f7e, #143459);
+        border-radius: 50%;
+        width: 90px;
+        height: 90px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 700;
+        font-size: 2.2rem;
+        border: 4px solid white;
+        box-shadow: 0 10px 18px -8px rgba(0, 50, 100, 0.5);
+        order: 2;
+        margin-left: auto;
+      }
+
+      .hero-text {
+        order: 1;
+        flex: 1;
+      }
+
+      .name {
+        font-size: 2.2rem;
+        font-weight: 750;
+        line-height: 1.1;
+        background: linear-gradient(145deg, #0a2b44, #1d5082);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        white-space: normal;
+        word-break: keep-all;
+      }
+
+      .subhead {
+        font-size: 1.1rem;
+        font-weight: 380;
+        color: #2f577d;
+      }
+
+      .meta-date {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        color: #6083ae;
+        font-weight: 650;
+      }
+
+      .interest-tag {
+        background: #e3effa;
+        color: #1d4e7a;
+        padding: 0.4rem 1.2rem;
+        border-radius: 40px;
+        font-weight: 530;
+        font-size: 0.85rem;
+        border: 1px solid #adc9ec;
+      }
+
+      .contact-bar {
+        background: #102b41e0;
+        backdrop-filter: blur(8px);
+        border-radius: 2.5rem;
+        padding: 2rem 1.5rem;
+        text-align: center;
+        border: 1px solid #6485a8;
+      }
+      .contact-bar a {
+        color: #d2e5ff;
+        text-decoration: none;
+        font-weight: 500;
+        margin: 0.5rem;
+        display: inline-block;
+        font-size: 1rem;
+      }
+
+      .detail-list {
+        list-style: none;
+        padding: 0;
+      }
+      .detail-list li {
+        margin-bottom: 0.8rem;
+        display: flex;
+        gap: 0.6rem;
+        align-items: flex-start;
+      }
+      .detail-list li::before {
+        content: "🔹";
+        color: #1d5082;
+        font-size: 1.1rem;
+      }
+
+      /* ---------- SMALLER, ROUNDER CHATBOT (comprehensive answers) ---------- */
+      .chat-container {
+        position: fixed;
+        bottom: 1.2rem;
+        right: 1.2rem;
+        width: 300px;
+        max-width: calc(100vw - 2.4rem);
+        background: #1f2f3f;
+        backdrop-filter: blur(12px);
+        border-radius: 2.5rem 2.5rem 2rem 2rem;
+        box-shadow: 0 20px 30px -12px #0f1e2b;
+        border: 2px solid #4f7aa6;
+        z-index: 1000;
+        overflow: hidden;
+        transition: all 0.25s;
+      }
+
+      .chat-header {
+        background: #122b3f;
+        color: #d2e5ff;
+        padding: 0.8rem 1.2rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-weight: 700;
+        font-size: 1rem;
+        border-bottom: 2px solid #2f628b;
+        border-radius: 2.5rem 2.5rem 0 0;
+      }
+
+      .chat-header span {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      .chat-header .toggle-icon {
+        font-size: 1.4rem;
+        line-height: 1;
+        color: #b5d5ff;
+      }
+
+      .chat-body {
+        height: 260px;
+        overflow-y: auto;
+        padding: 0.8rem 0.8rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        background: #1d3144;
+      }
+
+      .chat-message {
+        max-width: 85%;
+        padding: 0.6rem 1rem;
+        border-radius: 1.5rem;
+        font-size: 0.85rem;
+        line-height: 1.4;
+        word-break: break-word;
+      }
+
+      .chat-message.bot {
+        align-self: flex-start;
+        background: #2f4865;
+        border: 1px solid #5d83aa;
+        color: #f0f6ff;
+        border-bottom-left-radius: 0.2rem;
+      }
+
+      .chat-message.user {
+        align-self: flex-end;
+        background: #1d4e7c;
+        color: white;
+        border-bottom-right-radius: 0.2rem;
+      }
+
+      .chat-input-area {
+        display: flex;
+        padding: 0.5rem 0.7rem 0.7rem;
+        gap: 0.4rem;
+        background: #132638;
+        border-top: 2px solid #315d82;
+      }
+
+      .chat-input-area input {
+        flex: 1;
+        padding: 0.6rem 1rem;
+        border: 1px solid #3f6d97;
+        border-radius: 2rem;
+        font-family: inherit;
+        font-size: 0.85rem;
+        background: #1e364b;
+        color: white;
+      }
+      .chat-input-area input::placeholder {
+        color: #9bb9da;
+      }
+      .chat-input-area input:focus {
+        border-color: #7dafe0;
+        outline: none;
+        box-shadow: 0 0 0 3px #1d4e7a80;
+      }
+
+      .chat-input-area button {
+        background: #1d4e7a;
+        border: none;
+        color: white;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: 0.15s;
+        box-shadow: 0 4px 8px #0f2638;
+      }
+      .chat-input-area button:hover {
+        background: #256aa0;
+        transform: scale(1.05);
+      }
+
+      .chat-container.collapsed .chat-body,
+      .chat-container.collapsed .chat-input-area {
+        display: none;
+      }
+
+      .typing-indicator {
+        display: flex;
+        gap: 0.3rem;
+        padding: 0.6rem 1rem;
+        background: #2f4865;
+        border-radius: 1.5rem;
+        border-bottom-left-radius: 0.2rem;
+        width: fit-content;
+      }
+      .typing-indicator span {
+        width: 7px;
+        height: 7px;
+        background: #aac9f0;
+        border-radius: 50%;
+        animation: typingPulse 1.4s infinite;
+      }
+      @keyframes typingPulse {
+        0%,
+        60%,
+        100% {
+          transform: translateY(0);
+          opacity: 0.5;
+        }
+        30% {
+          transform: translateY(-5px);
+          opacity: 1;
+        }
+      }
+
+      @media (min-width: 600px) {
+        .name {
+          font-size: 2.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- HERO -->
+      <div class="hero-card">
+        <div class="hero-flex">
+          <div class="hero-text">
+            <div class="name">MUTHU KUMAR R</div>
+            <div class="subhead">
+              Mechanical Engineering · Manufacturing & Production
+            </div>
+            <div
+              style="
+                display: flex;
+                gap: 0.8rem;
+                margin-top: 1.2rem;
+                flex-wrap: wrap;
+              "
+            >
+              <a href="#" class="btn-primary">📄 resume</a>
+              <a href="#" class="btn-outline">📬 contact</a>
+            </div>
+          </div>
+          <div class="profile-pic">MK</div>
+        </div>
+      </div>
+
+      <!-- ABOUT full detail -->
+      <div class="card">
+        <h2 class="section-title">📌 about</h2>
+        <p style="font-size: 1.1rem">
+          Results‑driven mechanical engineering student with strong
+          understanding of manufacturing processes, mechanical systems, and
+          industrial practices. Passionate about production engineering,
+          maintenance systems, automation, and supply chain operations.
+          Experienced through internships and hands‑on projects.
+        </p>
+        <div style="margin-top: 1rem">
+          <p>
+            <strong>🎯 immediate goal:</strong> secure entry‑level role in
+            production/automation/manufacturing.
+          </p>
+          <p>
+            <strong>📊 academic standing:</strong> CGPA 8.6/10 · B.E.
+            Mechanical, Government College of Engineering, Tirunelveli
+            (2023–27).
+          </p>
+        </div>
+      </div>
+
+      <!-- TECHNICAL SKILLS expanded -->
+      <div style="margin-top: 1.8rem">
+        <h2 class="section-title">⚙️ technical skills</h2>
+        <div class="card">
+          <h3 style="color: #1d5082; margin-bottom: 0.5rem">
+            Mechanical & CAD
+          </h3>
+          <div
+            class="flex-wrap"
+            style="display: flex; flex-wrap: wrap; gap: 0.3rem"
+          >
+            <span class="skill-chip">AutoCAD (2D/3D)</span>
+            <span class="skill-chip">CREO parametric</span>
+            <span class="skill-chip">SolidWorks</span>
+            <span class="skill-chip">GD&T</span>
+            <span class="skill-chip">Mechanical Drawing</span>
+          </div>
+          <h3 style="color: #1d5082; margin: 1rem 0 0.5rem">
+            Manufacturing & Industrial
+          </h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.3rem">
+            <span class="skill-chip">CNC operations</span>
+            <span class="skill-chip">Process planning</span>
+            <span class="skill-chip">Production mgmt</span>
+            <span class="skill-chip">Quality control</span>
+            <span class="skill-chip">Material handling</span>
+            <span class="skill-chip">Lean mfg</span>
+          </div>
+          <h3 style="color: #1d5082; margin: 1rem 0 0.5rem">
+            Software & Analysis
+          </h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.3rem">
+            <span class="skill-chip">Python (data)</span>
+            <span class="skill-chip">Power BI</span>
+            <span class="skill-chip">MS Excel (advanced)</span>
+            <span class="skill-chip">Matplotlib</span>
+            <span class="skill-chip">Arduino IDE</span>
+          </div>
+          <h3 style="color: #1d5082; margin: 1rem 0 0.5rem">Professional</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.3rem">
+            <span class="skill-chip">Problem solving</span>
+            <span class="skill-chip">Project planning</span>
+            <span class="skill-chip">Team collaboration</span>
+            <span class="skill-chip">Analytical thinking</span>
+            <span class="skill-chip">Technical reporting</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECTS full details -->
+      <div style="margin-top: 1.8rem">
+        <h2 class="section-title">🔬 featured projects</h2>
+        <div class="card">
+          <h3 style="font-size: 1.3rem">🤖 Robotics Project (2025)</h3>
+          <p>
+            <strong>problem:</strong> manual pick‑and‑place slow & inconsistent.
+          </p>
+          <p>
+            <strong>solution:</strong> designed automated robotic arm with IR
+            sensors, gripper, and conveyor interface.
+          </p>
+          <p>
+            <strong>impact:</strong> reduced cycle time by 25% in prototype;
+            demonstrated at tech expo.
+          </p>
+        </div>
+        <div class="card" style="margin-top: 0.8rem">
+          <h3 style="font-size: 1.3rem">
+            🚗 Automatic Sensor‑Based Car (2025)
+          </h3>
+          <p>
+            <strong>problem:</strong> need for low‑cost autonomous material
+            transport.
+          </p>
+          <p>
+            <strong>solution:</strong> Arduino‑based vehicle with ultrasonic,
+            IR, and voice control modules.
+          </p>
+          <p>
+            <strong>impact:</strong> successfully navigated obstacle course;
+            concept adopted for college shopfloor demo.
+          </p>
+        </div>
+        <div class="card" style="margin-top: 0.8rem">
+          <h3 style="font-size: 1.3rem">📐 Kinematic Simulation (2024)</h3>
+          <p>
+            <strong>problem:</strong> students struggled with four‑bar linkage
+            motion visualization.
+          </p>
+          <p>
+            <strong>solution:</strong> Python + Matplotlib interactive
+            simulation with adjustable parameters.
+          </p>
+          <p>
+            <strong>impact:</strong> used by 30+ mechanical peers; open‑sourced
+            on GitHub.
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERNSHIPS detailed -->
+      <div style="margin-top: 1.8rem">
+        <h2 class="section-title">💼 internships</h2>
+        <div class="card">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              flex-wrap: wrap;
+            "
+          >
+            <strong>Indian Railways – Mechanical Intern</strong>
+            <span class="meta-date">Jun'25 – Jul'25</span>
+          </div>
+          <ul class="detail-list" style="margin-top: 0.7rem">
+            <li>
+              Studied diesel‑electric locomotive mechanisms & maintenance
+              workflow at the shed.
+            </li>
+            <li>
+              Learned industrial safety standards (IS/ISO 45001) and
+              participated in safety audits.
+            </li>
+            <li>
+              Shadowed large‑scale ops with 200+ workforce; documented
+              preventive maintenance schedules.
+            </li>
+          </ul>
+        </div>
+        <div class="card" style="margin-top: 0.8rem">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              flex-wrap: wrap;
+            "
+          >
+            <strong>ENTUDI Robotics – Electronics Dept.</strong>
+            <span class="meta-date">Aug'25 – Sep'25</span>
+          </div>
+          <ul class="detail-list" style="margin-top: 0.7rem">
+            <li>
+              Assembled and tested 3 robotic prototypes (line follower, obstacle
+              avoider, gripper arm).
+            </li>
+            <li>
+              Integrated IR, ultrasonic sensors and motor drivers; improved
+              positioning accuracy by 15%.
+            </li>
+            <li>
+              Collaborated on design reviews and presented technical findings to
+              team lead.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TOOLS grid -->
+      <div style="margin-top: 1.8rem">
+        <h2 class="section-title">🧰 tools & tech stack</h2>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.6rem;
+          "
+        >
+          <div class="tool-item">⚙️ AutoCAD</div>
+          <div class="tool-item">🔩 SolidWorks</div>
+          <div class="tool-item">🖥️ CREO</div>
+          <div class="tool-item">📐 GD&T</div>
+          <div class="tool-item">⚡ CNC</div>
+          <div class="tool-item">🐍 Python</div>
+          <div class="tool-item">📊 Power BI</div>
+          <div class="tool-item">📈 MS Excel</div>
+          <div class="tool-item">🤖 Arduino</div>
+          <div class="tool-item">🔌 Sensors</div>
+          <div class="tool-item">🧰 Matplotlib</div>
+          <div class="tool-item">🗄️ Process Planner</div>
+        </div>
+      </div>
+
+      <!-- EDUCATION + CERTS expanded -->
+      <div style="margin-top: 1.8rem">
+        <h2 class="section-title">📚 education & certifications</h2>
+        <div class="card">
+          <h3>B.E. Mechanical Engineering</h3>
+          <p>Government College of Engineering, Tirunelveli · 2023–2027</p>
+          <p class="meta-date">CGPA: 8.6/10 (current)</p>
+          <p style="margin-top: 0.5rem">
+            <strong>relevant coursework:</strong> Manufacturing Processes,
+            Metrology, CAD/CAM, Strength of Materials, Industrial Automation,
+            Fluid Mechanics, Thermodynamics.
+          </p>
+        </div>
+        <div class="card" style="margin-top: 0.8rem">
+          <h3>📜 workshops & certifications</h3>
+          <ul class="detail-list">
+            <li>
+              <strong>CNC Workshop</strong> – hands‑on programming, tool setup,
+              and operation (2025).
+            </li>
+            <li>
+              <strong>Robotics Workshop</strong> – sensors, actuators, and
+              microcontroller programming (2025).
+            </li>
+            <li>
+              <strong>Intelligent Quotient Workshop</strong> – industry 4.0,
+              IIoT fundamentals (2024).
+            </li>
+            <li>
+              <strong>Certified SOLIDWORKS associate</strong> – in progress
+              (expected mid‑2026).
+            </li>
+            <li>
+              <strong>Python for Mechanical Engineers</strong> – online course
+              (2025).
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CAREER INTERESTS expanded -->
+      <div style="margin-top: 1.8rem">
+        <h2 class="section-title">🎯 career interests</h2>
+        <div class="card">
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              gap: 0.5rem;
+              margin-bottom: 1rem;
+            "
+          >
+            <span class="interest-tag">🔧 Production Engineering</span>
+            <span class="interest-tag">🏭 Manufacturing</span>
+            <span class="interest-tag">⚙️ Maintenance Systems</span>
+            <span class="interest-tag">🤖 Industrial Automation</span>
+            <span class="interest-tag">📦 Supply Chain Ops</span>
+            <span class="interest-tag">📊 Process Optimization</span>
+            <span class="interest-tag">📈 Quality Control</span>
+            <span class="interest-tag">🔩 CAD/CAM</span>
+            <span class="interest-tag">📋 Project Management</span>
+          </div>
+          <p>
+            Actively seeking entry‑level roles where I can apply manufacturing
+            knowledge, CAD skills, and data‑driven thinking to improve
+            production efficiency. Open to internships and full‑time
+            opportunities in automation, production, and quality.
+          </p>
+        </div>
+      </div>
+
+      <!-- CONTACT no phone -->
+      <div style="margin-top: 1.8rem">
+        <div class="contact-bar">
+          <h3 style="color: white; font-weight: 700; font-size: 2rem">
+            Let's connect
+          </h3>
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: center;
+              gap: 1rem;
+              margin: 1rem 0;
+            "
+          >
+            <a href="#">📧 muthukumar29039@gmail.com</a>
+            <a href="#">🔗 linkedin.com/in/muthukumar-r</a>
+          </div>
+          <p style="color: #c0d9f5">
+            Open to intern & entry‑level opportunities in production, automation
+            & manufacturing.
+          </p>
+        </div>
+      </div>
+      <div style="text-align: center; margin: 2rem 0 1rem; color: #5779a5">
+        © 2026 MUTHU KUMAR R – precision driven
+      </div>
+    </div>
+
+    <!-- ========== CHATBOT – uses all details to answer any question ========== -->
+    <div class="chat-container" id="chatContainer">
+      <div class="chat-header" id="chatHeader">
+        <span>💬 Muthu's AI assistant</span>
+        <span class="toggle-icon" id="toggleIcon">−</span>
+      </div>
+      <div class="chat-body" id="chatBody">
+        <div class="chat-message bot">
+          👋 Hi! I know everything about Muthu — his background, skills,
+          projects, internships, and goals. Ask me anything!
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="e.g., Tell me about his internships"
+        />
+        <button id="sendBtn">➤</button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const GROQ_API_KEY =
+          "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";
+        const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
+
+        const chatContainer = document.getElementById("chatContainer");
+        const chatHeader = document.getElementById("chatHeader");
+        const toggleIcon = document.getElementById("toggleIcon");
+        const chatBody = document.getElementById("chatBody");
+        const inputField = document.getElementById("chatInput");
+        const sendBtn = document.getElementById("sendBtn");
+
+        let collapsed = false;
+
+        // ===== COMPREHENSIVE SYSTEM PROMPT with ALL details =====
+        const systemPrompt = `You are a knowledgeable and friendly assistant that answers questions about Muthu Kumar R. You have access to his complete profile below. Use these details to give accurate, thorough, and natural answers. Always sound helpful and conversational.
+
+FULL PROFILE OF MUTHU KUMAR R:
+- Name: MUTHU KUMAR R
+- Current: B.E. Mechanical Engineering student at Government College of Engineering, Tirunelveli (2023–2027), CGPA 8.6/10
+- About: Results-driven mechanical engineering student with strong understanding of manufacturing processes, mechanical systems, and industrial practices. Passionate about production engineering, maintenance systems, automation, and supply chain operations. Experienced through internships and hands-on projects.
+- Immediate goal: Secure an entry-level role in production, automation, or manufacturing.
+
+TECHNICAL SKILLS:
+• Mechanical & CAD: AutoCAD (2D/3D), CREO parametric, SolidWorks, GD&T, Mechanical Drawing
+• Manufacturing & Industrial: CNC operations, Process planning, Production management, Quality control, Material handling, Lean manufacturing
+• Software & Analysis: Python (data), Power BI, MS Excel (advanced), Matplotlib, Arduino IDE
+• Professional: Problem solving, Project planning, Team collaboration, Analytical thinking, Technical reporting
+
+PROJECTS:
+1. Robotics Project (2025): Designed automated robotic arm with IR sensors, gripper, and conveyor interface. Reduced cycle time by 25% in prototype; demonstrated at tech expo.
+2. Automatic Sensor-Based Car (2025): Arduino-based vehicle with ultrasonic, IR, and voice control modules. Low-cost AGV concept; successfully navigated obstacle course; adopted for college shopfloor demo.
+3. Kinematic Simulation (2024): Python + Matplotlib interactive four-bar linkage simulation with adjustable parameters. Used by 30+ mechanical peers; open-sourced on GitHub.
+
+INTERNSHIPS:
+• Indian Railways – Mechanical Intern (Jun'25 – Jul'25): Studied diesel-electric locomotive mechanisms & maintenance workflow at the shed. Learned industrial safety standards (IS/ISO 45001) and participated in safety audits. Shadowed large-scale ops with 200+ workforce; documented preventive maintenance schedules.
+• ENTUDI Robotics – Electronics Dept. (Aug'25 – Sep'25): Assembled and tested 3 robotic prototypes (line follower, obstacle avoider, gripper arm). Integrated IR, ultrasonic sensors and motor drivers; improved positioning accuracy by 15%. Collaborated on design reviews and presented technical findings.
+
+TOOLS & TECH STACK: AutoCAD, SolidWorks, CREO, GD&T, CNC, Python, Power BI, MS Excel, Arduino, Sensors, Matplotlib, Process Planner.
+
+WORKSHOPS & CERTIFICATIONS:
+- CNC Workshop (2025): hands-on programming, tool setup, operation.
+- Robotics Workshop (2025): sensors, actuators, microcontroller programming.
+- Intelligent Quotient Workshop (2024): industry 4.0, IIoT fundamentals.
+- Certified SOLIDWORKS associate (in progress, expected mid-2026).
+- Python for Mechanical Engineers (online course, 2025).
+
+CAREER INTERESTS: Production Engineering, Manufacturing, Maintenance Systems, Industrial Automation, Supply Chain Operations, Process Optimization, Quality Control, CAD/CAM, Project Management.
+
+CONTACT: Email: muthukumar29039@gmail.com, LinkedIn: linkedin.com/in/muthukumar-r (no phone number).
+
+When answering:
+- Use the details above to give complete, informative answers.
+- Be warm and conversational, as if you're a friend who knows Muthu well.
+- If the question is general (like "tell me about him"), give an overview of his personality, studies, and passions.
+- If the question is specific (like "what internships did he do?"), provide the full details from the profile.
+- Never say you don't have information — you have everything here.`;
+
+        let messageHistory = [{ role: "system", content: systemPrompt }];
+
+        // Fallback that also uses the profile data (in case API fails)
+        function getRichFallback(userMsg) {
+          const msg = userMsg.toLowerCase();
+          if (
+            msg.includes("intern") ||
+            msg.includes("railways") ||
+            msg.includes("entudi")
+          ) {
+            return "Muthu did two impactful internships:\n\n• **Indian Railways** (Jun'25–Jul'25): He studied locomotive mechanisms, learned safety standards (IS/ISO 45001), and shadowed over 200 staff. He even documented preventive maintenance schedules.\n\n• **ENTUDI Robotics** (Aug'25–Sep'25): He assembled 3 prototypes (line follower, obstacle avoider, gripper arm), integrated sensors, and improved accuracy by 15%. He also participated in design reviews.";
+          }
+          if (
+            msg.includes("skill") ||
+            msg.includes("cad") ||
+            msg.includes("software")
+          ) {
+            return "Muthu has strong CAD skills (AutoCAD, CREO, SolidWorks, GD&T), manufacturing knowledge (CNC, process planning, quality control), and software abilities (Python, Power BI, Excel, Matplotlib, Arduino). He's also great at problem-solving and project planning.";
+          }
+          if (
+            msg.includes("project") ||
+            msg.includes("robotics") ||
+            msg.includes("car") ||
+            msg.includes("simulation")
+          ) {
+            return "He's worked on three cool projects:\n• A robotic arm that cut cycle time by 25% using IR sensors.\n• An autonomous sensor car (Arduino-based) that navigated obstacle courses.\n• A kinematic simulation in Python used by 30+ students.";
+          }
+          if (
+            msg.includes("education") ||
+            msg.includes("college") ||
+            msg.includes("study")
+          ) {
+            return "Muthu is pursuing B.E. Mechanical at Government College of Engineering, Tirunelveli (2023–27) with a CGPA of 8.6. His coursework includes manufacturing, automation, CAD/CAM, and thermodynamics.";
+          }
+          if (
+            msg.includes("interest") ||
+            msg.includes("career") ||
+            msg.includes("goal")
+          ) {
+            return "He's passionate about production, manufacturing, automation, and quality control. He's actively seeking an entry-level role where he can contribute and grow.";
+          }
+          if (msg.includes("contact") || msg.includes("email")) {
+            return "You can reach Muthu at muthukumar29039@gmail.com or connect on LinkedIn (linkedin.com/in/muthukumar-r).";
+          }
+          if (msg.includes("certification") || msg.includes("workshop")) {
+            return "He's completed workshops in CNC, Robotics, and Industry 4.0, plus a Python course. He's also working toward SOLIDWORKS associate certification.";
+          }
+          return "Muthu is a mechanical engineering student with a passion for manufacturing and automation. He's done internships at Indian Railways and ENTUDI Robotics, built several projects, and is skilled in CAD, CNC, Python, and more. What specific aspect would you like to know?";
+        }
+
+        chatHeader.addEventListener("click", () => {
+          collapsed = !collapsed;
+          chatContainer.classList.toggle("collapsed", collapsed);
+          toggleIcon.textContent = collapsed ? "+" : "−";
+        });
+
+        function addMessage(text, sender) {
+          const div = document.createElement("div");
+          div.classList.add("chat-message", sender);
+          div.textContent = text;
+          chatBody.appendChild(div);
+          chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function showTyping() {
+          const typingDiv = document.createElement("div");
+          typingDiv.classList.add("typing-indicator");
+          typingDiv.id = "typingIndicator";
+          typingDiv.innerHTML = "<span></span><span></span><span></span>";
+          chatBody.appendChild(typingDiv);
+          chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function removeTyping() {
+          const el = document.getElementById("typingIndicator");
+          if (el) el.remove();
+        }
+
+        async function getReply(userMessage) {
+          messageHistory.push({ role: "user", content: userMessage });
+          try {
+            const res = await fetch(GROQ_API_URL, {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${GROQ_API_KEY}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                model: "llama-3.3-70b-versatile",
+                messages: messageHistory,
+                temperature: 0.7,
+                max_tokens: 500,
+              }),
+            });
+            if (!res.ok) throw new Error("API error");
+            const data = await res.json();
+            const reply = data.choices[0].message.content;
+            messageHistory.push({ role: "assistant", content: reply });
+            return reply;
+          } catch {
+            return getRichFallback(userMessage);
+          }
+        }
+
+        async function handleSend() {
+          const text = inputField.value.trim();
+          if (!text) return;
+          addMessage(text, "user");
+          inputField.value = "";
+          showTyping();
+          const reply = await getReply(text);
+          removeTyping();
+          addMessage(reply, "bot");
+        }
+
+        sendBtn.addEventListener("click", handleSend);
+        inputField.addEventListener("keypress", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            handleSend();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
